@@ -46,6 +46,10 @@ export class StartComponent implements OnInit {
     this.loaded = true;
   }
 
+  myFunction(myParam: string): number {
+    return 0
+  }
+
   public get hasServerAdministrationApp() {
     return this.appcontainerService.hasServerAdministrationApp;
   }
