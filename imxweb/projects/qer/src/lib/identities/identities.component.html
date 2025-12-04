@@ -42,7 +42,18 @@
       <imx-data-table-column [entityColumn]="entitySchemaPersonReports?.Columns.UID_Department"> </imx-data-table-column>
       <imx-data-table-column *ngIf="!this.isAdmin" [entityColumn]="entitySchemaPersonReports?.Columns.IdentityType"> </imx-data-table-column>
       <imx-data-table-column *ngIf="!this.isAdmin" [entityColumn]="entitySchemaPersonReports?.Columns.EmployeeType"> </imx-data-table-column>
-      <imx-data-table-column *ngIf="!this.isAdmin" [entityColumn]="entitySchemaPersonReports?.Columns.IsExternal"> </imx-data-table-column>
+
+      <!-- <imx-data-table-column *ngIf="!this.isAdmin" class="IsExternal" [entityColumn]="entitySchemaPersonReports?.Columns.IsExternal">
+        <ng-template let-item>
+          <eui-icon [icon]="item.IsExternal.value ? 'setdefault' : 'close'" [ngClass]="item.IsExternal.value ? 'text-blue-60' : 'text-red-60'"></eui-icon>
+        </ng-template>
+      </imx-data-table-column> -->
+      <imx-data-table-column class="IsExternal" [entityColumn]="entitySchemaPersonReports?.Columns.IsExternal">
+        <ng-template let-item>
+          <eui-icon [icon]="item?.GetEntity()?.GetColumn('IsExternal').GetValue() ? 'setdefault' : 'close'" [ngClass]="item?.GetEntity()?.GetColumn('IsExternal').GetValue() ? 'text-blue-60' : 'text-red-60'"></eui-icon>
+        </ng-template>
+      </imx-data-table-column>
+      
       <imx-data-table-generic-column alignHeader="center" alignContent="center" [columnName]="entitySchemaPersonReports?.Columns.XMarkedForDeletion.ColumnName">
         <ng-template let-item>
           <div *ngIf="item.XMarkedForDeletion.value !== 0">

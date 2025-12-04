@@ -316,13 +316,14 @@ export class DataExplorerIdentitiesComponent implements OnInit, OnDestroy, SideN
         this.entitySchemaPersonReports.Columns[DisplayColumns.DISPLAY_PROPERTYNAME],
         this.entitySchemaPersonReports.Columns.IsSecurityIncident,
         this.entitySchemaPersonReports.Columns.UID_Department,
+        this.entitySchemaPersonReports.Columns.IsExternal
       ];
 
       if (!this.isAdmin) {
         this.displayedColumns.push(
           this.entitySchemaPersonReports.Columns.IdentityType,
           this.entitySchemaPersonReports.Columns.EmployeeType,
-          this.entitySchemaPersonReports.Columns.IsExternal
+        // this.entitySchemaPersonReports.Columns.IsExternal
         );
       }
 
