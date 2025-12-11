@@ -56,6 +56,7 @@ import { TilesModule } from './tiles/tiles.module';
 import { UserModule } from './user/user.module';
 import { BusinessOwnerChartSummaryComponent } from './wport/businessowner-chartsummary/businessowner-chartsummary.component';
 import { StartComponent } from './wport/start/start.component';
+import { TrainingModule } from './training/training.module';
 
 export function initConfig(config: QerService): () => Promise<any> {
   return () =>
@@ -96,6 +97,7 @@ export function initConfig(config: QerService): () => Promise<any> {
     DataTreeModule,
     ShoppingCartValidationDetailModule,
     FkAdvancedPickerModule,
+    TrainingModule
   ],
   providers: [
     {

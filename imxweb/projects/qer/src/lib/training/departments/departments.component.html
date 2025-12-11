@@ -1,0 +1,13 @@
+<mat-card>
+
+  <h1 class="mat-headline">Training</h1>
+
+  <imx-data-source-toolbar #dst [settings]="dstSettings" [options]="['search', 'sort', 'filter', 'groupBy', 'settings']"
+    (search)="onSearch($event)" (navigationStateChanged)="onNavigationStateChanged($event)"></imx-data-source-toolbar>
+
+  <imx-data-table [dst]="dst" mode="auto">
+  </imx-data-table>
+
+  <imx-data-source-paginator [dst]="dst"></imx-data-source-paginator>
+
+</mat-card>
